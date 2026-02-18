@@ -115,7 +115,7 @@ export default function UserManagement() {
                 required
                 value={newUser.email}
                 onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-black"
               />
             </div>
             <div>
@@ -125,7 +125,7 @@ export default function UserManagement() {
                 required
                 value={newUser.password}
                 onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-black"
               />
             </div>
             <div>
@@ -135,7 +135,7 @@ export default function UserManagement() {
                 required
                 value={newUser.firstName}
                 onChange={(e) => setNewUser({ ...newUser, firstName: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-black"
               />
             </div>
             <div>
@@ -145,7 +145,7 @@ export default function UserManagement() {
                 required
                 value={newUser.lastName}
                 onChange={(e) => setNewUser({ ...newUser, lastName: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-black"
               />
             </div>
             <div>
@@ -154,7 +154,7 @@ export default function UserManagement() {
                 type="tel"
                 value={newUser.phoneNumber}
                 onChange={(e) => setNewUser({ ...newUser, phoneNumber: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-black"
               />
             </div>
             <div className="flex items-end space-x-2">

@@ -15,6 +15,12 @@ services:
       - user_db_data:/var/lib/postgresql/data
     networks:
       - rideshare-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rideshare -d user_db"]
+      interval: 2s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   ride-db:
     image: postgres:15-alpine
@@ -29,6 +35,12 @@ services:
       - ride_db_data:/var/lib/postgresql/data
     networks:
       - rideshare-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rideshare -d ride_db"]
+      interval: 2s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   payment-db:
     image: postgres:15-alpine
@@ -43,6 +55,12 @@ services:
       - payment_db_data:/var/lib/postgresql/data
     networks:
       - rideshare-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rideshare -d payment_db"]
+      interval: 2s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   # User Service (Java Spring Boot)
   user-service:
@@ -60,7 +78,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: rideshare123
       GRPC_SERVER_PORT: 9091
     depends_on:
-      - user-db
+      user-db:
+        condition: service_healthy
     networks:
       - rideshare-network
     # Development mode - uncomment for live code changes
@@ -89,9 +108,12 @@ services:
       PAYMENT_SERVICE_GRPC_PORT: 9093
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     depends_on:
-      - ride-db
-      - user-service
-      - payment-service
+      ride-db:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
     networks:
       - rideshare-network
     # Development mode - uncomment for live code changes
@@ -117,7 +139,8 @@ services:
       GRPC_SERVER_PORT: 9093
       HTTP_SERVER_PORT: 8083
     depends_on:
-      - payment-db
+      payment-db:
+        condition: service_healthy
     networks:
       - rideshare-network
     # Development mode - uncomment for live code changes
